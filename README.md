@@ -14,15 +14,19 @@
 
 <p align="center">
   <a href="https://groundtruth-lac.vercel.app"><b>Live app</b></a> ·
-  <a href="VIDEO_LINK_HERE"><b>Demo video</b></a> ·
   <a href="https://groundtruth-lac.vercel.app/walkthrough"><b>Walkthrough</b></a> ·
-  <a href="https://groundtruth-lac.vercel.app/proof"><b>Proof page</b></a> ·
-  <a href="DEVPOST_LINK_HERE"><b>Devpost</b></a>
+  <a href="https://groundtruth-lac.vercel.app/proof"><b>Devnet transaction evidence</b></a>
 </p>
 
-GroundTruth helps a first-time buyer of vacant land in Ohio find a parcel, read what public records actually say about it (and what they don't), and pay through a Solana escrow that only releases when the professionals sign off. Public records supply the evidence. Reviewers sign the decisions from their own wallets. The Anchor program decides whether money moves.
+GroundTruth helps first-time buyers check an Ohio lot before committing a deposit. The parcel report shows what public records establish and which questions still need a reviewer. Reviewers sign decisions from their own wallets, and the Anchor program enforces the rules for releasing or refunding the deposit.
 
-**Built for UBC 2026.** Track: TRACK_HERE · Chain award: Best Use of Solana · Bounties: QuickNode, ElevenLabs
+**Built at the University Blockchain Conference in 2026.** Track planned in the [submission draft](docs/phases/04-pitch/Devpost.md): Consumer Applications. The demo uses a real parcel in Franklin County and staged deposits in test USDC on Solana Devnet.
+
+## Try the demo
+
+1. Open [parcel 230-000918](https://groundtruth-lac.vercel.app/parcels/ohio%3A39049%3A230-000918) and expand **Road access**. The public map shows a gap between the lot and the nearest road. A title reviewer would need to check the recorded access rights before the buyer commits.
+2. Open the [disputed deposit](https://groundtruth-lac.vercel.app/proof#held). Follow the Solana Explorer links for the rejected payout and the buyer’s refund of 25 test USDC.
+3. Open the [approved deposit](https://groundtruth-lac.vercel.app/proof#released). Compare the approvals with the transaction that released the test USDC to the seller.
 
 ## What it does
 
@@ -244,7 +248,8 @@ npx --yes pnpm@12.18.0 --filter @groundtruth/web dev         # web on :5173, pro
 | Suite | Command | Tests | In CI |
 | --- | --- | --- | --- |
 | Backend unit + route (recorded provider responses, no network) | `pnpm --filter @groundtruth/backend test` | 897 | ✅ |
-| Web | `pnpm --filter @groundtruth/web test` | 248 | ✅ |
+| Web | `pnpm --filter @groundtruth/web test` | 250 | ✅ |
+| Shared TypeScript client (escrow address derivation and instruction definitions) | `pnpm --filter @groundtruth/shared test` | See [tests](packages/shared/test/escrow.test.ts) | ✅ |
 | Backend against Postgres 16 | `pnpm --filter @groundtruth/backend test:db` | 53 | ✅ |
 | Anchor escrow (local validator) | `pnpm escrow:test` | 78 | needs the Solana, Anchor, and Rust toolchains, so it runs locally |
 

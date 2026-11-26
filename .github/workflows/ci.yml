@@ -41,6 +41,8 @@ jobs:
       # is not committed, so build it before any typecheck.
       - run: pnpm --filter shared build
       - run: pnpm --filter shared typecheck
+      - name: Test shared TypeScript package
+        run: pnpm --filter @groundtruth/shared test
       - run: pnpm -r typecheck
       - run: pnpm lint
       - run: pnpm --filter @groundtruth/backend test
