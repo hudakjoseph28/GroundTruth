@@ -195,41 +195,11 @@
   color: var(--gold-text);
 }
 
-.hero-hint {
-  margin: 0.7rem 0 0;
-  max-width: 36rem;
-  color: var(--text-2);
-  font-size: var(--step--1);
-}
-
-.hint-chip {
-  font-family: var(--mono);
-  color: #d7d7d7;
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-}
-
-.hint-chip:hover {
-  color: var(--text);
-  border-bottom-color: currentColor;
-}
-
-.hero-trust {
+.hero-receipts {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  margin: var(--space-m) 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--text-2);
-  font-size: 0.8rem;
-}
-
-.hero-trust li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  white-space: nowrap;
+  gap: 0.6rem;
+  margin-bottom: var(--space-m);
 }
 
 @container page (min-width: 60rem) {
@@ -2015,7 +1985,18 @@
   line-height: 1.5;
 }
 
-.proof-body strong {
+.proof-detail {
+  color: var(--text-2);
+  font-size: var(--step--1);
+}
+
+.proof-detail summary {
+  width: fit-content;
+  color: var(--gold-text);
+  cursor: pointer;
+}
+
+.proof-detail strong {
   color: var(--text);
   font-family: var(--mono);
   font-weight: 500;

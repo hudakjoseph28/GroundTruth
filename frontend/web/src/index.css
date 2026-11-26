@@ -594,8 +594,7 @@ section[tabindex="-1"]:focus {
   .results a,
   .example-chip,
   .search-recent a,
-  .saved-demo,
-  .hint-chip {
+  .saved-demo {
     transition: none;
     animation: none;
   }
@@ -819,7 +818,6 @@ section[tabindex="-1"]:focus {
 }
 
 /* "Explore the map" and "See an example parcel", side by side when they fit. */
-.hero-links,
 .search-links {
   display: flex;
   flex-wrap: wrap;
@@ -827,7 +825,6 @@ section[tabindex="-1"]:focus {
   column-gap: var(--s-6);
 }
 
-.hero-links .example-link,
 .search-links .example-link {
   margin-top: 10px;
 }

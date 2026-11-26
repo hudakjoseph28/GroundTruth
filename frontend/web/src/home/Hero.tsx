@@ -1,9 +1,6 @@
-import { ExampleLink } from "../components/ExampleLink";
-import { ExploreLink } from "../components/ExploreLink";
 import { Link } from "react-router-dom";
 import { SearchForm } from "../components/SearchForm";
 import { HERO } from "../content/home";
-import { Icon } from "./icons";
 import { LivingParcel } from "./LivingParcel";
 
 /**
@@ -25,40 +22,11 @@ export function Hero() {
             ))}
           </h1>
           <p className="hero-lede">{HERO.subhead}</p>
-          <SearchForm
-            autoFocus
-            showSampleLink={false}
-            launchEmpty
-            ariaLabel={HERO.searchLabel}
-          />
-          <p className="hero-hint">
-            {HERO.hintLead}{" "}
-            <Link
-              className="hint-chip"
-              to={`/search?q=${encodeURIComponent(HERO.hints[0].query)}`}
-            >
-              {HERO.hints[0].query}
-            </Link>{" "}
-            {HERO.hintOr}{" "}
-            <Link
-              className="hint-chip"
-              to={`/search?q=${encodeURIComponent(HERO.hints[1].query)}`}
-            >
-              {HERO.hints[1].query}
-            </Link>
-          </p>
-          <div className="hero-links">
-            <ExploreLink />
-            <ExampleLink />
+          <div className="hero-receipts">
+            <Link className="btn" to="/proof#held">{HERO.refundLink}</Link>
+            <Link className="btn" to="/proof#released">{HERO.payoutLink}</Link>
           </div>
-          <ul className="hero-trust">
-            {HERO.trust.map((item) => (
-              <li key={item.label}>
-                <Icon name={item.icon} />
-                <span>{item.label}</span>
-              </li>
-            ))}
-          </ul>
+          <SearchForm showSampleLink={false} launchEmpty ariaLabel={HERO.searchLabel} />
         </div>
         <LivingParcel variant="hero" />
       </div>

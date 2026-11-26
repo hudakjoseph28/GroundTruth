@@ -15,7 +15,11 @@ export function ProofStrip() {
             <li key={stat.figure}>
               <p className="proof-stat">
                 <span className="proof-figure mono">{stat.figure}</span>
-                <span className="proof-body">
+                <span className="proof-body">{stat.label}</span>
+              </p>
+              <details className="proof-detail">
+                <summary>Context and sources<span className="visually-hidden"> for {stat.figure}</span></summary>
+                <p>
                   {stat.body.map((part) =>
                     "strong" in part && part.strong ? (
                       <strong key={part.text}>{part.text}</strong>
@@ -23,16 +27,16 @@ export function ProofStrip() {
                       <span key={part.text}>{part.text}</span>
                     ),
                   )}
-                </span>
-              </p>
-              <p className="proof-sources">
-                {stat.sources.map((source) => (
-                  <a key={source.href} href={source.href} target="_blank" rel="noreferrer">
-                    {source.label}
-                    <span className="visually-hidden"> ({SITE.newTab})</span>
-                  </a>
-                ))}
-              </p>
+                </p>
+                <p className="proof-sources">
+                  {stat.sources.map((source) => (
+                    <a key={source.href} href={source.href} target="_blank" rel="noreferrer">
+                      {source.label}
+                      <span className="visually-hidden"> ({SITE.newTab})</span>
+                    </a>
+                  ))}
+                </p>
+              </details>
             </li>
           ))}
         </ul>

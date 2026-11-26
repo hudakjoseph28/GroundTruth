@@ -28,27 +28,14 @@ export const EXAMPLE_AMOUNT = Number(stagedDeal.amountBaseUnits) / 1_000_000;
 
 // ---------- Hero ----------
 
-export type TrustIcon = "record" | "signature" | "escrow";
-
 export const HERO = {
-  eyebrow: "Vacant land · Ohio · Solana escrow",
-  /** One line each, so the headline can be set large. */
-  headline: ["Know the land", "before the money", "moves."],
+  eyebrow: "Franklin County, Ohio · Solana devnet",
+  headline: ["A title dispute", "stopped this", "land payment."],
   subhead:
-    "See what public records say about a lot, and what still needs a professional. Your deposit waits in escrow until the reviewers sign off.",
+    `GroundTruth helps buyers check a lot before paying. In this staged deal, a reviewer blocked the seller’s payout and the buyer got all ${EXAMPLE_AMOUNT} test USDC back.`,
+  refundLink: "See the refund",
+  payoutLink: "See the approved payout",
   searchLabel: "Search for a parcel",
-  hintLead: "Try a parcel ID like",
-  hintOr: "or an address like",
-  /** `750 High St` alone returns nothing; Columbus is what brings back both N and S High St. */
-  hints: [
-    { query: "230-000918" },
-    { query: "750 High St, Columbus" },
-  ],
-  trust: [
-    { icon: "record", label: "Public records cited" },
-    { icon: "signature", label: "Reviewers sign" },
-    { icon: "escrow", label: "USDC escrow on Solana" },
-  ] satisfies readonly { icon: TrustIcon; label: string }[],
   land: {
     open: "Open the Franklin parcel",
     description:
@@ -223,6 +210,7 @@ export const SEATS = {
 
 export interface ProofStat {
   figure: string;
+  label: string;
   /** Sentence that completes the figure. `strong` marks a second number. */
   body: readonly { text: string; strong?: boolean }[];
   sources: readonly SourceLink[];
@@ -233,6 +221,7 @@ export const PROOF = {
   stats: [
     {
       figure: "59%",
+      label: "of surveyed title professionals reported an impersonation attempt in 2025.",
       body: [
         {
           text: "of 245 surveyed title professionals reported at least one seller-impersonation attempt in 2025, vs. ",
@@ -244,6 +233,7 @@ export const PROOF = {
     },
     {
       figure: "82%",
+      label: "of respondents said vacant land was at least somewhat common in these cases.",
       body: [
         {
           text: "of respondents in the same survey rated vacant land at least somewhat common in seller-impersonation fraud.",
@@ -253,6 +243,7 @@ export const PROOF = {
     },
     {
       figure: "June 2026",
+      label: "FBI advisory on impersonation of vacant-land owners.",
       body: [{ text: "The FBI warned about criminals impersonating owners of vacant parcels." }],
       sources: [SOURCES.fbi],
     },
